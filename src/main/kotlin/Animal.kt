@@ -1,18 +1,16 @@
 import kotlin.random.Random
 
 open class Animal(energyArg: Int, weightArg: Int, maxAgeArg: Int, nameArg: String) {
-    //Первые три свойства проверяются, чтобы вводились только положительные числа
-    //Если ввод неверный, то генерируются автоматически
+
     protected var energy =
         if (energyArg in MIN_ENERGY..MAX_ENERGY) energyArg else Random.nextInt(MIN_ENERGY, MAX_ENERGY)
     protected var weight =
         if (weightArg in MIN_WEIGHT..MAX_WEIGHT) weightArg else Random.nextInt(MIN_WEIGHT, MAX_WEIGHT)
     val maxAge = if (maxAgeArg in MIN_AGE..MAX_AGE) maxAgeArg else Random.nextInt(MIN_AGE, MAX_AGE)
     val name = nameArg.ifBlank { "Unknown animal" }
-    //maxAge, name и isTooOld без модификаторов доступа, так как они используются в main для получения информации
 
-    protected open var currentAge = Random.nextInt(2, 10) //текущий возраст генерируется автоматически при создании
-    val currentAgeInfo: Int //эта переменная нужна, чтобы "закрыть" currentAge от изменений (т.к. она используется в main для получения информации)
+    protected open var currentAge = Random.nextInt(2, 10)
+    val currentAgeInfo: Int
         get() = currentAge
     open val isTooOld
         get() = currentAge >= maxAge
@@ -42,7 +40,7 @@ open class Animal(energyArg: Int, weightArg: Int, maxAgeArg: Int, nameArg: Strin
         }
     }
 
-    protected var isMoved = false // переменная нужна для проверки и вывода дополнительного сообщения в наследниках
+    protected var isMoved = false
 
     open fun move() {
         isMoved = false
@@ -67,7 +65,7 @@ open class Animal(energyArg: Int, weightArg: Int, maxAgeArg: Int, nameArg: Strin
             maxAgeArg = maxAge,
             nameArg = name,
         ).apply {
-            currentAge = 0 //при рождении возраст равен 0
+            currentAge = 0
             println("----------------------------------------------------------")
             println(
                 "$name родился(родилась). Вес: $weight. Энергия: $energy.\n" +
