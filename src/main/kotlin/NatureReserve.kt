@@ -48,7 +48,7 @@ class NatureReserve {
                     3 -> it.move()
                     4 -> {
                         if (!it.isTooOld) {
-                            offspringList.add(it.giveBirth()) //добавление потомков в отдельный List
+                            offspringList.add(it.giveBirth())
 
                         } else println(
                             "Животное ${it.name} (возраст: ${it.currentAgeInfo}, максимальный возраст: ${it.maxAge}) " +
@@ -60,7 +60,7 @@ class NatureReserve {
 
             println("\nКоличество родившихся животных на конец $i-й итерации: ${offspringList.size}")
 
-            listOfAnimals.addAll(offspringList) //добавление потомков в общий List
+            listOfAnimals.addAll(offspringList)
             offspringList.clear()
 
             println(
@@ -82,6 +82,8 @@ class NatureReserve {
                 println("Животных в заповеднике не осталось. Выходим из цикла.")
                 break
             }
+
+            Thread.sleep(500)
         }
     }
 }
